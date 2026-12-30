@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جوکتوبگو | بگو بخندیم!</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family: Tahoma, Arial, sans-serif; }
+  body { background:#fff8ec; color:#2b2118; line-height:1.8; }
+  header { position:sticky; top:0; z-index:10; background:rgba(255,248,236,.95); backdrop-filter:blur(10px); border-bottom:1px solid #ffe1b3; }
+  nav { max-width:1100px; margin:auto; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .logo { font-size:30px; font-weight:900; color:#ff7a00; }
+  .logo span { color:#222; }
+  .links { display:flex; gap:18px; flex-wrap:wrap; }
+  .links a { color:#2b2118; text-decoration:none; font-weight:bold; font-size:15px; }
+  .links a:hover { color:#ff7a00; }
+  .hero { text-align:center; padding:80px 20px 55px; background:radial-gradient(circle at top right, #ffe3b3, transparent 45%), radial-gradient(circle at top left, #ffd6e7, transparent 45%); }
+  .badge { display:inline-block; background:#222; color:#fff; padding:6px 16px; border-radius:999px; font-size:13px; margin-bottom:18px; }
+  h1 { font-size:56px; line-height:1.3; font-weight:900; }
+  h1 span { color:#ff7a00; }
+  .hero p { max-width:640px; margin:16px auto 28px; color:#6b5a48; font-size:18px; }
+  .btn { border:none; cursor:pointer; font-weight:bold; border-radius:999px; padding:13px 28px; font-size:16px; transition:.2s; }
+  .btn-main { background:#ff7a00; color:white; box-shadow:0 10px 25px rgba(255,122,0,.35); }
+  .btn-main:hover { background:#e96d00; transform:translateY(-2px); }
+  .btn-dark { background:#222; color:white; }
+  .btn-light { background:white; color:#222; border:1px solid #ffd9a8; }
+  .container { max-width:1100px; margin:auto; padding:40px 20px 70px; }
+  .joke-box { background:white; border-radius:28px; padding:38px 30px; text-align:center; box-shadow:0 20px 50px rgba(120,72,0,.12); border:1px solid #ffe8c7; }
+  .joke-box .emoji { font-size:54px; }
+  #jokeText { font-size:25px; font-weight:bold; margin:18px auto 10px; max-width:760px; min-height:95px; }
+  #jokeAuthor { color:#999; font-size:14px; margin-bottom:24px; }
+  .actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px; }
+  .section-title { text-align:center; font-size:32px; font-weight:900; margin:55px 0 8px; }
+  .section-sub { text-align:center; color:#8a7660; margin-bottom:26px; }
+  .filters { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:26px; }
+  .filter-btn { padding:9px 20px; border-radius:999px; border:1px solid #ffd9a8; background:white; cursor:pointer; font-weight:bold; font-size:14px; }
+  .filter-btn.active { background:#ff7a00; color:white; border-color:#ff7a00; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+  .card { background:white; border-radius:20px; padding:24px; border:1px solid #ffe8c7; box-shadow:0 10px 30px rgba(120,72,0,.07); transition:.2s; }
+  .card:hover { transform:translateY(-4px); }
+  .card .cat { display:inline-block; background:#fff1dc; color:#ff7a00; font-size:12px; font-weight:bold; padding:4px 12px; border-radius:999px; margin-bottom:12px; }
+  .card .mine { display:inline-block; background:#222; color:#fff; font-size:11px; font-weight:bold; padding:4px 10px; border-radius:999px; margin-right:6px; }
+  .card p { font-size:16px; margin-bottom:10px; }
+  .card .author { color:#999; font-size:13px; margin-bottom:14px; }
+  .card .row { display:flex; gap:14px; align-items:center; }
+  .card button { background:none; border:none; cursor:pointer; color:#ff7a00; font-weight:bold; font-size:14px; }
+  .card button.delete { color:#e02424; }
+  .submit-box { background:white; border-radius:28px; padding:36px 28px; border:1px solid #ffe8c7; box-shadow:0 20px 50px rgba(120,72,0,.10); }
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .full { grid-column:1 / -1; }
+  label { display:block; font-weight:bold; font-size:14px; margin-bottom:7px; }
+  input, select, textarea { width:100%; padding:13px 15px; border:1px solid #ffd9a8; border-radius:14px; background:#fffdf8; font-size:15px; outline:none; font-family:inherit; }
+  input:focus, select:focus, textarea:focus { border-color:#ff7a00; box-shadow:0 0 0 4px rgba(255,122,0,.12); }
+  textarea { min-height:120px; resize:vertical; }
+  .hint { color:#999; font-size:12px; margin-top:6px; }
+  .empty { text-align:center; color:#8a7660; background:white; border:1px dashed #ffd9a8; border-radius:18px; padding:28px; }
+  footer { text-align:center; padding:34px 20px; background:#222; color:#ccc; font-size:14px; }
+  footer b { color:white; }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px); background:#222; color:white; padding:12px 24px; border-radius:999px; font-size:14px; transition:.3s; z-index:99; opacity:0; max-width:90vw; text-align:center; }
+  .toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
+  @media(max-width:640px){ h1{font-size:38px} #jokeText{font-size:20px} .links{display:none} .form-grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">جوک<span>توبگو</span> 😄</div>
+    <div class="links">
+      <a href="#generator">جوک تازه</a>
+      <a href="#jokes">همهٔ جوک‌ها</a>
+      <a href="#submit">ثبت جوک</a>
+      <a href="#about">دربارهٔ ما</a>
+    </div>
+    <button class="btn btn-main" onclick="document.getElementById('submit').scrollIntoView({behavior:'smooth'})">جوک ثبت کن</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <span class="badge">هر روز چند تا جوک تازه ✨</span>
+  <h1>جوکتوبگو؛ <span>بگو، بخندیم!</span></h1>
+  <p>اینجا قراره همیشه بخندی! یه جوک شانسی بگیر، یا خودت جوکت رو ثبت کن تا بقیه هم بخندن.</p>
+  <button class="btn btn-main" onclick="newJoke()">🎲 یه جوک شانسی بگو</button>
+  <button class="btn btn-dark" onclick="document.getElementById('submit').scrollIntoView({behavior:'smooth'})">ثبت جوک من</button>
+</section>
+
+<main class="container">
+
+  <section id="generator" class="joke-box">
+    <div class="emoji">😂</div>
+    <p id="jokeText">آماده‌ای؟ روی دکمهٔ «جوک شانسی» بزن تا برات یه جوک باحال بگم!</p>
+    <div id="jokeAuthor"></div>
+    <div class="actions">
+      <button class="btn btn-main" onclick="newJoke()">جوک بعدی ➜</button>
+      <button class="btn btn-light" onclick="copyJoke()">📋 کپی جوک</button>
+      <button class="btn btn-dark" onclick="likeJoke(this)">❤️ دوست دارم</button>
+    </div>
+    <p style="margin-top:14px;color:#999;font-size:13px">تعداد لایک این جوک: <span id="likeCount">۰</span> ❤️ &nbsp;|&nbsp; کل جوک‌های سایت: <span id="totalCount">۰</span></p>
+  </section>
+
+  <h2 class="section-title" id="submit">جوک تو رو هم بگو! ✍️</h2>
+  <p class="section-sub">اسمت رو بنویس، جوکت رو ثبت کن؛ جوک تو بلافاصله توی لیست پایین اضافه می‌شه.</p>
+
+  <section class="submit-box">
+    <form id="submitForm">
+      <div class="form-grid">
+        <div>
+          <label for="userName">اسمت چیه؟ (اختیاری)</label>
+          <input id="userName" type="text" maxlength="40" placeholder="مثلاً: علی">
+        </div>
+        <div>
+          <label for="jokeCat">دسته‌بندی جوک</label>
+          <select id="jokeCat">
+            <option value="بامزه">😄 بامزه</option>
+            <option value="مدرسه">🏫 مدرسه</option>
+            <option value="خانواده">👨‍👩‍👧 خانواده</option>
+            <option value="کوتاه">⚡ کوتاه</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="jokeInput">جوکت رو اینجا بنویس *</label>
+          <textarea id="jokeInput" maxlength="500" placeholder="جوک بامزه‌ات رو بنویس..."></textarea>
+          <div class="hint"><span id="charCount">۰</span> / ۵۰۰ کاراکتر</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:20px">
+        <button class="btn btn-main" type="submit">ثبت جوک من 😄</button>
+        <button class="btn btn-light" type="button" onclick="clearForm()">پاک کردن فرم</button>
+      </div>
+    </form>
+  </section>
+
+  <h2 class="section-title" id="jokes">همهٔ جوک‌ها</h2>
+  <p class="section-sub">جوک‌های خودت و بقیهٔ کاربرها اینجاست؛ دسته‌بندی موردعلاقه‌ات رو انتخاب کن.</p>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterJokes('همه',this)">همه</button>
+    <button class="filter-btn" onclick="filterJokes('مدرسه',this)">🏫 مدرسه</button>
+    <button class="filter-btn" onclick="filterJokes('خانواده',this)">👨‍👩‍👧 خانواده</button>
+    <button class="filter-btn" onclick="filterJokes('کوتاه',this)">⚡ کوتاه</button>
+    <button class="filter-btn" onclick="filterJokes('بامزه',this)">😄 بامزه</button>
+    <button class="filter-btn" onclick="filterJokes('کاربران',this)">👥 جوک کاربران</button>
+  </div>
+
+  <div class="grid" id="jokesGrid"></div>
+  <div id="emptyBox" class="empty" style="display:none">برای این دسته هنوز جوکی نیست؛ اولین نفر باش و جوک ثبت کن! 😄</div>
+
+  <section id="about" style="text-align:center;margin-top:70px;background:#222;color:white;border-radius:28px;padding:45px 25px">
+    <h2 style="font-size:30px;margin-bottom:12px">دربارهٔ جوکتوبگو 😄</h2>
+    <p style="color:#bbb;max-width:620px;margin:auto">
+      جوکتوبگو یه سایت کوچیک و بامزه‌ست برای خندیدن و ثبت جوک توسط کاربرها! هر وقت دلت گرفت یا خواستی دوستاتو بخندونی،
+      بیا اینجا، یه جوک شانسی بگیر یا جوک خودت رو با بقیه به اشتراک بذار.
+    </p>
+    <br>
+    <button class="btn btn-main" onclick="newJoke();window.scrollTo({top:0,behavior:'smooth'})">یه جوک بگو!</button>
+  </section>
+
+</main>
+
+<footer>
+  ساخته شده با ❤️ در <b>جوکتوبگو</b> — Joktobego.ir<br>
+  <span style="font-size:12px">© ۲۰۲۵ جوکتوبگو — همهٔ خنده‌ها محفوظ است!</span>
+</footer>
+
+<div class="toast" id="toast">کپی شد! 📋</div>
+
+<script>
+const defaultJokes = [
+  {id:"d1", text:"معلم پرسید: چرا دیر اومدی؟ دانش‌آموز گفت: تو راه یه تابلو دیدم نوشته بود «آهسته برانید، مدرسه نزدیک است»... منم آهسته اومدم!", cat:"مدرسه", author:"جوکتوبگو", mine:false},
+  {id:"d2", text:"بابا گفت: پسرم، وقتی بزرگ شدی می‌خوای چی بشی؟ پسر گفت: بابا، من الانم بزرگم، فقط قدّم هنوز آپدیت نشده!", cat:"خانواده", author:"جوکتوبگو", mine:false},
+  {id:"d3", text:"یه مورچه رفت مهمونی برگشت، گفت: خیلی خوش گذشت، فقط صندلی‌شون کوچیک بود... رو تخت نشستن!", cat:"کوتاه", author:"جوکتوبگو", mine:false},
+  {id:"d4", text:"پسره رفت دکتر گفت: دکتر، هر وقت چایی می‌خورم چشمم درد می‌گیره! دکتر گفت: قاشق رو از لیوان دربیار!", cat:"بامزه", author:"جوکتوبگو", mine:false},
+  {id:"d5", text:"معلم: جمع جوجه چیه؟ بچه: جوجه‌ها! معلم: نه، مرغ و خروس... بچه: آهان، یعنی جوجه‌ها هنوز جوونن!", cat:"مدرسه", author:"جوکتوبگو", mine:false},
+  {id:"d6", text:"مامان گفت: ظرف‌ها رو بشور. منم شستم... با آب دهان خودم! مامان گفت: چرا؟ گفتم: صرفه‌جویی در آب!", cat:"خانواده", author:"جوکتوبگو", mine:false},
+  {id:"d7", text:"چرا کامپیوتر رفت دکتر؟ چون ویروسی شده بود!", cat:"کوتاه", author:"جوکتوبگو", mine:false},
+  {id:"d8", text:"یه فیل رفت توی یه مغازهٔ بلورفروشی... صاحب مغازه گفت: آقا، تبرک آورده بودی یا تنبیه؟!", cat:"بامزه", author:"جوکتوبگو", mine:false},
+  {id:"d9", text:"دانش‌آموز: آقا اجازه، چرا زمین گرده؟ معلم: نمی‌دونم! دانش‌آموز: آقا اجازه، پس چرا من دارم نمره کم می‌گیرم؟!", cat:"مدرسه", author:"جوکتوبگو", mine:false},
+  {id:"d10", text:"بابا: پسرم، چرا نمره‌ات کم شده؟ پسر: بابا، معلم گفت نمره‌ها رو تقسیم کنیم... منم تقسیم کردم، نصفش رو دوستام گرفتن!", cat:"خانواده", author:"جوکتوبگو", mine:false},
+  {id:"d11", text:"ساعت چند رو دوست داری؟ ساعتی که خوابم!", cat:"کوتاه", author:"جوکتوبگو", mine:false},
+  {id:"d12", text:"یه پرنده رفت پیش دکتر گفت: دکتر، بالام درد می‌کنه. دکتر گفت: پر نمی‌زنی؟ پرنده گفت: نه، پر نمی‌زنم، پرنده‌ام!", cat:"بامزه", author:"جوکتوبگو", mine:false},
+];
+
+const STORAGE_KEY = "joktobego_user_jokes";
+
+function loadUserJokes(){
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch(e){ return []; }
+}
+
+function saveUserJokes(list){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+let userJokes = loadUserJokes();
+let currentFilter = "همه";
+let currentJoke = null;
+let likes = 0;
+let lastIndex = -1;
+
+function allJokes(){ return [...userJokes, ...defaultJokes]; }
+function toFa(num){ return Number(num).toLocaleString('fa-IR'); }
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c];
+  });
+}
+function updateTotal(){ document.getElementById('totalCount').textContent = toFa(allJokes().length); }
+
+function newJoke(){
+  const list = allJokes();
+  if(!list.length) return;
+  let i;
+  do { i = Math.floor(Math.random()*list.length); } while(list.length > 1 && i===lastIndex);
+  lastIndex = i;
+  currentJoke = list[i];
+  likes = 0;
+  document.getElementById('jokeText').textContent = currentJoke.text;
+  document.getElementById('jokeAuthor').textContent = "دسته: " + currentJoke.cat + " | از طرف: " + (currentJoke.author || "جوکتوبگو");
+  document.getElementById('likeCount').textContent = toFa(likes);
+}
+
+function copyJoke(){
+  if(!currentJoke){ showToast('اول یه جوک بگیر! 😄'); return; }
+  navigator.clipboard.writeText(currentJoke.text).then(()=>showToast('جوک کپی شد! 📋'));
+}
+
+function likeJoke(btn){
+  if(!currentJoke){ showToast('اول یه جوک بگیر! 😄'); return; }
+  likes++;
+  document.getElementById('likeCount').textContent = toFa(likes);
+  btn.textContent = '❤️ دوستش داشتی!';
+  showToast('مرسی که لایک کردی! ❤️');
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+function filteredList(){
+  if(currentFilter === "همه") return allJokes();
+  if(currentFilter === "کاربران") return userJokes;
+  return allJokes().filter(j=>j.cat===currentFilter);
+}
+
+function renderJokes(){
+  const list = filteredList();
+  const grid = document.getElementById('jokesGrid');
+  const empty = document.getElementById('emptyBox');
+  grid.innerHTML = list.map(j=>`
+    <div class="card">
+      <span class="cat">${escapeHtml(j.cat)}</span>${j.mine ? '<span class="mine">جوک شما</span>' : ''}
+      <p>${escapeHtml(j.text)}</p>
+      <div class="author">از طرف: ${escapeHtml(j.author || "ناشناس")}</div>
+      <div class="row">
+        <button onclick="showJokeById('${j.id}')">این جوک رو نشون بده ➜</button>
+        ${j.mine ? `<button class="delete" onclick="deleteUserJoke('${j.id}')">حذف 🗑️</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+  empty.style.display = list.length ? "none" : "block";
+  updateTotal();
+}
+
+function showJokeById(id){
+  const joke = allJokes().find(j=>j.id===id);
+  if(!joke) return;
+  currentJoke = joke;
+  likes = 0;
+  document.getElementById('jokeText').textContent = joke.text;
+  document.getElementById('jokeAuthor').textContent = "دسته: " + joke.cat + " | از طرف: " + (joke.author || "جوکتوبگو");
+  document.getElementById('likeCount').textContent = toFa(likes);
+  document.getElementById('generator').scrollIntoView({behavior:'smooth'});
+  showToast('جوک انتخاب شد! 😂');
+}
+
+function filterJokes(cat, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = cat;
+  renderJokes();
+}
+
+function deleteUserJoke(id){
+  if(!confirm("این جوک حذف بشه؟")) return;
+  userJokes = userJokes.filter(j=>j.id!==id);
+  saveUserJokes(userJokes);
+  renderJokes();
+  showToast('جوک حذف شد 🗑️');
+}
+
+function clearForm(){
+  document.getElementById('submitForm').reset();
+  document.getElementById('charCount').textContent = toFa(0);
+}
+
+document.getElementById('jokeInput').addEventListener('input', function(){
+  document.getElementById('charCount').textContent = toFa(this.value.length);
+});
+
+document.getElementById('submitForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('userName').value.trim() || "ناشناس";
+  const cat = document.getElementById('jokeCat').value;
+  const text = document.getElementById('jokeInput').value.trim();
+
+  if(text.length < 5){
+    showToast('جوکت خیلی کوتاهه! حداقل چند کلمه بنویس 😄');
+    document.getElementById('jokeInput').focus();
+    return;
+  }
+
+  const joke = {
+    id: "u" + Date.now(),
+    text: text,
+    cat: cat,
+    author: name,
+    mine: true
+  };
+
+  userJokes.unshift(joke);
+  saveUserJokes(userJokes);
+
+  currentFilter = "همه";
+  document.querySelectorAll('.filter-btn').forEach((b,idx)=>b.classList.toggle('active', idx===0));
+
+  renderJokes();
+  currentJoke = joke;
+  document.getElementById('jokeText').textContent = joke.text;
+  document.getElementById('jokeAuthor').textContent = "دسته: " + joke.cat + " | از طرف: " + joke.author;
+  document.getElementById('likeCount').textContent = toFa(0);
+
+  clearForm();
+  showToast('جوکت ثبت شد! مرسی ' + name + ' 😂');
+  document.getElementById('jokes').scrollIntoView({behavior:'smooth'});
+});
+
+renderJokes();
+newJoke();
+</script>
+</body>
+</html>
